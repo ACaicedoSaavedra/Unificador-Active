@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Supinar</title>
+  <style>
+    :root {
+      --morado: #35bce6;
+      --morado-oscuro: #35bce6;
+      --ancho-menu: 240px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { height: 100%; }
+    body { font-family: Arial, Helvetica, sans-serif; display: flex; overflow: hidden; }
+
+    nav {
+      width: var(--ancho-menu);
+      flex-shrink: 0;
+      background: var(--morado);
+      display: flex;
+      flex-direction: column;
+      transition: margin-left .25s ease;
+    }
+    body.oculto nav { margin-left: calc(var(--ancho-menu) * -1); }
+
+
+    .enlaces { padding: 16px 0; }
+    .enlaces a {
+      display: block;
+      color: #fff;
+      text-decoration: none;
+      font-size: 16px;
+      padding: 14px 24px;
+      border-left: 5px solid transparent;
+    }
+    .enlaces a:hover { background: var(--morado-oscuro); }
+    .enlaces a.activo {
+      background: #fff;
+      color: var(--morado);
+      font-weight: bold;
+      border-left-color: var(--morado-oscuro);
+    }
+    a:focus-visible, button:focus-visible { outline: 3px solid #ffd54a; outline-offset: -3px; }
+
+    #alternar {
+      position: fixed;
+      top: 12px;
+      left: calc(var(--ancho-menu) - 14px);
+      z-index: 10;
+      width: 32px; height: 32px;
+      border: 2px solid #fff;
+      border-radius: 50%;
+      background: var(--morado-oscuro);
+      color: #fff;
+      font-size: 18px;
+      line-height: 1;
+      cursor: pointer;
+      transition: left .25s ease;
+    }
+    #alternar:hover { background: #35bce6; }
+    body.oculto #alternar { left: 10px; }
+    #alternar::before { content: "\2039"; }
+    body.oculto #alternar::before { content: "\203A"; }
+
+    iframe { flex: 1; width: 100%; border: none; background: #fff; }
+
+    @media (prefers-reduced-motion: reduce) {
+      nav, #alternar { transition: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav id="menu">
+    <div class="enlaces">
+      <a href="unificador-consulta.html" target="contenido" class="activo">Consulta</a>
+      <a href="unificador-cx.html" target="contenido">Cirugia</a>
+    </div>
+  </nav>
+
+  <button id="alternar" type="button" aria-controls="menu" aria-label="Mostrar u ocultar el menú" title="Mostrar u ocultar el menú"></button>
+
+  <iframe name="contenido" src="unificador-consulta.html" title="Contenido"></iframe>
+
+  <script>
+    const body = document.body;
+    const boton = document.getElementById('alternar');
+
+    // Recordar si el menú estaba oculto
+    try { if (localStorage.getItem('menuOculto') === '1') body.classList.add('oculto'); } catch (e) {}
+
+    boton.addEventListener('click', () => {
+      body.classList.toggle('oculto');
+      try { localStorage.setItem('menuOculto', body.classList.contains('oculto') ? '1' : '0'); } catch (e) {}
+    });
+
+    // Resaltar la opción activa
+    document.querySelectorAll('.enlaces a').forEach(a => {
+      a.addEventListener('click', () => {
+        document.querySelectorAll('.enlaces a').forEach(x => x.classList.remove('activo'));
+        a.classList.add('activo');
+      });
+    });
+  </script>
+
+</body>
+</html>
